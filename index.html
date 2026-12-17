@@ -208,11 +208,12 @@ footer { padding: 18px 0; color: var(--paper); border-top: 3px solid var(--lime)
 <p id="code-status" role="status"></p>
 </form>
 <div class="grid" id="ballots"><p role="status">Loading ballots…</p></div>
+<div id="submit-ballot" class="code-entry" hidden><p id="ballot-help">Choose one nominee in every available category.</p><button type="button" aria-describedby="ballot-help" disabled>Submit ballot</button><p role="status"></p></div>
 </main></div><footer><div class="wrap">90s Fashion Icon Award</div></footer>
 <template id="ballot">
 <section class="card"><div class="cap"><h3></h3></div>
 <form><label class="search-label">Find a nominee</label><input type="search" placeholder="Search by name" autocomplete="off"><fieldset><legend class="sr">Choose one nominee</legend><div class="choices"></div></fieldset>
-<p class="selection" aria-live="polite"></p><button disabled>Submit vote</button><p class="status" role="status"></p></form></section>
+<p class="selection" aria-live="polite"></p></form></section>
 </template>
 <script>
 const eventServer = 'https://rewind-90s-best-dressed.wiryanchovy3.chatgpt.site';
@@ -237,13 +238,14 @@ const codeStatus = document.querySelector('#code-status');
 
 function showClosed() {
   codeForm.hidden = true;
+  ballotControls.hidden = true;
   const message = document.createElement('p');
   message.setAttribute('role', 'status');
   message.textContent = 'Voting is closed.';
   ballots.replaceChildren(message);
 }
 const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-function renderBallot(category, nominees, recorded, code) {
+function renderBallot(category, nominees, recorded, onSelect) {
   const card = document.querySelector('#ballot').content.firstElementChild.cloneNode(true);
   const title = category === 'male' ? 'Mr. Old School' : 'Ms. Spice Queen';
   card.classList.add(category);
@@ -252,8 +254,6 @@ function renderBallot(category, nominees, recorded, code) {
   const search = form.querySelector('input');
   const choices = form.querySelector('.choices');
   const selection = form.querySelector('.selection');
-  const button = form.querySelector('button');
-  const status = form.querySelector('.status');
   search.id = category + '-search';
   form.querySelector('label').htmlFor = search.id;
   let selected = '';
@@ -305,57 +305,66 @@ function renderBallot(category, nominees, recorded, code) {
     if (event.target.type !== 'radio') return;
     selected = event.target.value;
     selection.textContent = 'Selected: ' + nominees.find(nominee => String(nominee.id) === selected).name;
-    button.disabled = false;
-    status.textContent = '';
+    onSelect(category, Number(selected));
   });
   search.addEventListener('input', filter);
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!selected || button.disabled) return;
-    const nomineeId = Number(selected);
-    button.disabled = true;
-    form.querySelector('fieldset').disabled = true;
-    search.disabled = true;
-    status.classList.remove('error');
-    status.textContent = 'Saving vote…';
+  form.addEventListener('submit', event => event.preventDefault());
+  if (recorded) done(recorded);
+  else if (nominees.length) filter();
+  else form.textContent = 'No eligible nominees in this category. You can return with the same code if choices become available while voting is open.';
+  ballots.append(card);
+}
+const awardCategories = ['male', 'female'];
+const ballotControls = document.querySelector('#submit-ballot');
+const ballotButton = ballotControls.querySelector('button');
+const ballotStatus = ballotControls.querySelector('[role="status"]');
+
+function showBallot(nominees, votes, code) {
+  const pending = awardCategories.filter(category => !Object.hasOwn(votes, category) && nominees[category].length);
+  const selections = {};
+  ballots.replaceChildren();
+  ballotControls.hidden = pending.length === 0;
+  ballotButton.disabled = true;
+  ballotStatus.textContent = '';
+
+  for (const category of awardCategories) {
+    renderBallot(category, nominees[category], votes[category], (category, id) => {
+      selections[category] = id;
+      ballotButton.disabled = !pending.every(key => Object.hasOwn(selections, key));
+      ballotStatus.textContent = '';
+    });
+  }
+
+  ballotButton.onclick = async () => {
+    ballotButton.disabled = true;
+    const fields = ballots.querySelectorAll('fieldset, input[type=search]');
+    fields.forEach(field => { field.disabled = true; });
+    ballotStatus.textContent = 'Saving your ballot…';
     try {
       const response = await fetch(eventUrl('/api/vote'), {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({category, nomineeId, code})
+        body:JSON.stringify({selections, code})
       });
       if (response.status === 423) {
         showClosed();
         return;
       }
-      if (response.status === 403) {
-        status.classList.add('error');
-        status.textContent = 'This code no longer works. Refresh and enter a new voting code.';
-        return;
-      }
       const result = await response.json();
-      if (response.status === 422 || response.status === 429) {
-        status.classList.add('error');
-        status.textContent = result.error;
-        button.disabled = false;
-        form.querySelector('fieldset').disabled = false;
-        search.disabled = false;
-        return;
+      if (!response.ok) throw new Error(result.error || 'Could not save your ballot. Please try again.');
+      showBallot(nominees, result.votes, code);
+      const receipt = ballots.querySelector('[role="status"]');
+      if (receipt) {
+        receipt.tabIndex = -1;
+        receipt.focus();
       }
-      if (!response.ok && response.status !== 409) throw new Error(result.error);
-      done(result.nominee);
-    } catch {
-      status.classList.add('error');
-      status.textContent = 'Could not confirm your vote. Please try again.';
-      button.disabled = false;
-      form.querySelector('fieldset').disabled = false;
-      search.disabled = false;
+    } catch (error) {
+      ballotStatus.textContent = error instanceof TypeError ? 'Could not save your ballot. Please try again.' : error.message;
+      ballotButton.disabled = false;
+      fields.forEach(field => { field.disabled = false; });
     }
-  });
-  if (recorded) done(recorded);
-  else if (nominees.length) filter();
-  else form.textContent = 'No nominees registered for this category.';
-  ballots.append(card);
+  };
 }
+
 codeForm.addEventListener('submit', async event => {
   event.preventDefault();
   const code = codeInput.value.trim();
@@ -376,9 +385,7 @@ codeForm.addEventListener('submit', async event => {
       codeStatus.textContent = result.error;
       return;
     }
-    for (const category of ['male','female']) {
-      renderBallot(category, result.nominees[category], result.votes[category], code);
-    }
+    showBallot(result.nominees, result.votes, code);
     codeForm.hidden = true;
     codeInput.value = '';
     ballots.querySelector('h3').setAttribute('tabindex', '-1');

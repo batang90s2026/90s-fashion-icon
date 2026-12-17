@@ -107,7 +107,7 @@ h2 { margin: 0; font: 800 clamp(1.9rem, 3.8vw, 3rem)/1.15 var(--display); letter
 .cap h3 { margin: 0; font: 800 clamp(1.35rem, 3.2vw, 1.9rem)/1.2 var(--display); letter-spacing: .025em; text-transform: uppercase; }
 form { padding: 16px 17px 19px; }
 label.search-label { display: block; margin-bottom: 5px; font: 800 .92rem/1.3 var(--mono); }
-input[type=search], #voting-code, #registration-name, #registration-nickname, #registration-category, #registration-outfit, #attendance-name, #attendance-assigned-code { width: 100%; padding: 9px; border: 2px solid var(--ink); border-radius: 0; background: white; color: var(--ink); font: inherit; }
+input[type=search], #voting-code, #registration-name, #registration-nickname, #registration-category, #registration-outfit, #attendance-name { width: 100%; padding: 9px; border: 2px solid var(--ink); border-radius: 0; background: white; color: var(--ink); font: inherit; }
 fieldset { min-width: 0; margin: 12px 0; padding: 0; border: 0; }
 .choices { height: 200px; overflow: auto; border: 1px solid #c5b9d8; background: white; }
 .option { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-bottom: 1px solid #e7dff1; cursor: pointer; font-size: 1rem; font-weight: 650; }
@@ -192,9 +192,7 @@ footer { padding: 18px 0; color: var(--paper); border-top: 3px solid var(--lime)
 <form id="attendance-entry" class="code-entry" hidden>
 <label for="attendance-name" class="search-label">Full name</label>
 <input id="attendance-name" name="name" type="text" placeholder="Last name, First name Middle initial" autocomplete="name" maxlength="100" required>
-<label for="attendance-assigned-code" class="search-label">Assigned voting code</label>
-<input id="attendance-assigned-code" name="code" type="text" pattern="[A-Za-z0-9]{5}" minlength="5" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from your organizer" required>
-<button>Check in</button>
+<button>Check in and get voting code</button>
 <p id="attendance-status" role="status"></p>
 </form>
 <div id="attendance-confirmation" class="code-entry" role="status" hidden>
@@ -501,7 +499,7 @@ async function start() {
     if (view === 'attendees') {
       heading.textContent = 'Attendees';
       description.textContent = attendanceOpen
-        ? 'Enter your full name and the voting code your organizer gave you.'
+        ? 'Enter your full name as listed to get your voting code.'
         : 'Attendee check-in is closed.';
       ballots.replaceChildren();
       attendanceForm.hidden = !attendanceOpen;
@@ -523,7 +521,7 @@ async function start() {
       showClosed();
       return;
     }
-    description.textContent = 'After checking in under Attendees, enter your assigned voting code.';
+    description.textContent = 'Enter the voting code you received when you checked in under Attendees.';
     ballots.replaceChildren();
     codeForm.hidden = false;
   } catch {

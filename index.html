@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vote for the best 90s outfits of the night.">
+<title>90s Fashion Icon Award</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #15102d;
+  --paper: #fff9eb;
+  --lime: #e9ff55;
+  --pink: #ff67c8;
+  --cyan: #4df7e4;
+  --purple: #3f1e8e;
+  --display: system-ui, sans-serif;
+  --mono: 'Courier New', ui-monospace, monospace;
+  --checker: conic-gradient(var(--ink) 25%, var(--paper) 0 50%, var(--ink) 0 75%, var(--paper) 0);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; letter-spacing: .012em; }
+.wrap { width: min(1120px, calc(100% - 56px)); margin: auto; }
+header { background: var(--ink); color: var(--paper); border-bottom: 3px solid var(--lime); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; }
+.brand, .meta, footer { font: 900 .875rem/1.35 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.brand span { color: var(--lime); font-size: 1.3em; }
+.meta { color: var(--cyan); }
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 17% 18%, #ffffff33 0 1.5px, transparent 2px) 0 0 / 19px 19px,
+    linear-gradient(145deg, #392094 0 58%, #5c269e 58% 72%, #71269e 72%);
+}
+.hero::after { content: ''; display: block; height: 24px; background: var(--checker) 0 0 / 24px 24px; border-block: 3px solid var(--ink); }
+.hero-inner { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 36px; padding-block: 62px 62px; }
+.hero-copy { min-width: 0; }
+h1 {
+  font: 850 clamp(2.35rem, 5.5vw, 5.15rem)/1.08 var(--display);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.title-cutout {
+  display: inline-block;
+  padding: .05em .15em .1em;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px var(--ink);
+  background: var(--paper);
+}
+.title-decade { background: var(--pink); transform: rotate(-6deg); }
+.title-award { margin: 9px 0 0 14px; background: var(--lime); transform: rotate(-3deg); }
+.hero p { display: inline-block; max-width: 37ch; margin: 0; padding: 9px 12px; background: var(--ink); color: var(--paper); font-size: 1.075rem; font-weight: 700; }
+.art { position: relative; display: grid; place-items: center; min-height: 310px; isolation: isolate; }
+.art::before {
+  content: ''; position: absolute; z-index: -1;
+  width: 88%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-linear-gradient(135deg, var(--cyan) 0 2px, transparent 2px 11px);
+  transform: rotate(-13deg) scaleY(.78);
+  opacity: .65;
+}
+.art::after {
+  content: ''; position: absolute; z-index: -1; inset: 14% 2% 4%;
+  background: radial-gradient(var(--pink) 2px, transparent 2px) 0 0 / 13px 13px;
+  clip-path: polygon(0 55%, 100% 0, 94% 100%);
+}
+.floppy {
+  position: absolute; right: 6%; top: 7%; z-index: -1;
+  width: 37%; aspect-ratio: 1; transform: rotate(17deg);
+  border: 4px solid var(--ink); border-radius: 6px; background: var(--lime);
+  box-shadow: 6px 6px var(--ink);
+}
+.floppy::before, .floppy::after { content: ''; position: absolute; border: 2px solid var(--ink); }
+.floppy::before { inset: 0 18% 65% 24%; background: #dad3ef; }
+.floppy::after { inset: 52% 13% 10%; background: repeating-linear-gradient(var(--paper) 0 7px, var(--cyan) 7px 10px); }
+.spark { position: absolute; z-index: 1; font: 900 4rem/1 var(--display); text-shadow: 4px 4px var(--ink); }
+.s1 { top: 0; right: 1%; color: var(--lime); transform: rotate(14deg); }
+.s2 { bottom: 0; left: 1%; color: var(--cyan); transform: rotate(-14deg); }
+.tape {
+  width: min(86%, 370px); aspect-ratio: 1.6; transform: rotate(-11deg);
+  display: grid; grid-template-rows: 1fr 27%; gap: 8px; padding: 12px;
+  color: var(--ink); background: var(--pink); border: 4px solid; border-radius: 13px;
+  box-shadow: 9px 10px var(--ink), 13px 14px var(--cyan);
+}
+.label {
+  border: 3px solid; border-radius: 5px; padding: 7px 10px;
+  background: linear-gradient(var(--paper) 34%, var(--cyan) 34% 62%, #ff9b52 62% 79%, var(--lime) 79%);
+  font: 900 clamp(.8rem, 2vw, 1.18rem)/1.2 var(--mono);
+}
+.label-title { display: inline-block; padding: 2px 4px; background: var(--paper); }
+.reels { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 33px; width: 83%; height: 43%; margin: 8px auto 0; padding: 2px 9px; border-radius: 60px; background: var(--ink); color: var(--paper); }
+.reels b { display: grid; width: 25px; height: 25px; place-items: center; border: 2px dashed var(--paper); border-radius: 50%; }
+.reels i { width: 37%; height: 50%; border: 2px solid var(--paper); background: #6d52a5; }
+.deck { width: 63%; justify-self: center; display: flex; align-items: center; justify-content: space-evenly; border: 2px solid; background: #d83aaa; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+.deck b { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.ballot-area { background: radial-gradient(#37206b38 1.35px, transparent 1.35px) 0 0 / 13px 13px, #dfd2ff; }
+main { padding: 40px 0 56px; }
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+.intro p { margin: 0; font-weight: 650; }
+h2 { margin: 0; font: 800 clamp(1.9rem, 3.8vw, 3rem)/1.15 var(--display); letter-spacing: .025em; text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.card { --accent: var(--cyan); margin: 0; min-width: 0; background: var(--paper); border: 3px solid; box-shadow: 5px 5px var(--ink), 9px 9px var(--accent); }
+.card.female { --accent: var(--pink); }
+.cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 17px; background: var(--accent); border-bottom: 3px solid; }
+.cap::after { content: ''; flex: 0 0 43px; height: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 7px); }
+.cap h3 { margin: 0; font: 800 clamp(1.35rem, 3.2vw, 1.9rem)/1.2 var(--display); letter-spacing: .025em; text-transform: uppercase; }
+form { padding: 16px 17px 19px; }
+label.search-label { display: block; margin-bottom: 5px; font: 800 .92rem/1.3 var(--mono); }
+input[type=search], #voting-code, #registration-name, #registration-nickname, #registration-category, #registration-outfit, #attendance-name, #attendance-assigned-code { width: 100%; padding: 9px; border: 2px solid var(--ink); border-radius: 0; background: white; color: var(--ink); font: inherit; }
+fieldset { min-width: 0; margin: 12px 0; padding: 0; border: 0; }
+.choices { height: 200px; overflow: auto; border: 1px solid #c5b9d8; background: white; }
+.option { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-bottom: 1px solid #e7dff1; cursor: pointer; font-size: 1rem; font-weight: 650; }
+.option:nth-child(even) { background: #faf6ff; }
+.option:hover, .option:has(:checked) { background: #e4d5ff; }
+.option:has(.nominee-photo) { min-height: 90px; }
+.choices:has(.nominee-photo) { height: 360px; }
+.nominee-photo { width: 72px; height: 86px; object-fit: contain; flex: 0 0 72px; background: #eee5fa; border: 1px solid #c5b9d8; }
+.nominee-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.nominee-outfit { font-size: .9rem; font-weight: 450; white-space: pre-line; }
+.photo-help { margin: 0 0 12px; font-size: .9rem; }
+#registration-outfit { resize: vertical; }
+.option input { width: 18px; height: 18px; flex: none; accent-color: var(--purple); }
+button { padding: 10px 14px; color: var(--ink); background: var(--lime); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); cursor: pointer; font: 900 .95rem var(--mono); text-transform: uppercase; }
+button:hover:not(:disabled) { background: var(--accent); }
+button:disabled { background: #e9e3ef; box-shadow: none; color: #504765; cursor: default; }
+:focus-visible { outline: 3px solid #6524c6; outline-offset: 3px; }
+.event-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 27px; }
+.event-nav a { color: var(--ink); background: var(--paper); border: 2px solid; padding: 8px 13px; font-weight: 800; text-decoration: none; box-shadow: 3px 3px var(--ink); }
+.event-nav a[aria-current="page"] { background: var(--lime); }
+.event-nav a:hover { background: var(--cyan); }
+#attendance-code { display: block; font: 900 2.35rem/1.2 var(--mono); letter-spacing: .13em; }
+.code-entry { max-width: 440px; margin-bottom: 20px; padding: 16px; border: 3px solid var(--ink); background: var(--paper); }
+.code-entry input, .code-entry select { margin: 7px 0 12px; }
+#registration-message { max-width: 45ch; font-weight: 700; }
+.code-entry [role=status] { margin: 8px 0 0; }
+.selection, .status { min-height: 1.3em; margin: 8px 0; font-size: .875rem; }
+.status { margin-bottom: 0; }
+.error { color: #a00035; }
+footer { padding: 18px 0; color: var(--paper); border-top: 3px solid var(--lime); }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero-inner, .grid { grid-template-columns: 1fr; }
+  .hero-inner { gap: 18px; padding-block: 40px 34px; }
+  h1 { font-size: clamp(2.05rem, 8vw, 4.5rem); }
+  .art { min-height: 190px; max-width: 365px; }
+  .tape { width: min(74%, 270px); }
+  .spark { font-size: 2.8rem; }
+  .intro { align-items: start; flex-direction: column; gap: 8px; }
+}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span aria-hidden="true">◀◀</span> REWIND ’90S</div><div class="meta">Retro Night</div></div></header>
+<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1><span class="title-row"><span class="title-cutout title-decade">90s</span> <span class="title-cutout">Fashion</span></span> <span class="title-cutout title-award">Icon Award</span></h1><p>Sino ang may pinaka-astig na ’90s outfit?</p></div>
+<div class="art" aria-hidden="true"><div class="floppy"></div><span class="spark s1">✦</span><span class="spark s2">✷</span><div class="tape"><div class="label"><span class="label-title">RETRO NIGHT MIX</span><div class="reels"><b>+</b><i></i><b>+</b></div></div><div class="deck"><b></b><b></b></div></div></div>
+</div></section>
+<div class="ballot-area"><main class="wrap">
+<nav class="event-nav" aria-label="Event pages">
+  <a href="./">Voting</a>
+  <a href="./?view=registration">Registration</a>
+  <a href="./?view=attendees">Attendees</a>
+</nav>
+<div class="intro"><h2 id="event-heading">90s Fashion Icon Award</h2><p id="event-description"></p></div>
+<form id="registration-entry" class="code-entry" hidden>
+<label for="registration-name" class="search-label">Full name</label>
+<input id="registration-name" name="name" type="text" placeholder="Last name, First name Middle initial" autocomplete="name" maxlength="100" required>
+<label for="registration-nickname" class="search-label">Nickname (optional)</label>
+<input id="registration-nickname" name="nickname" type="text" maxlength="35" placeholder="Name to show on the ballot">
+<label for="registration-category" class="search-label">Award category</label>
+<select id="registration-category" name="category" required>
+  <option value="">Choose a category</option>
+  <option value="male">Mr. Old School</option>
+  <option value="female">Ms. Spice Queen</option>
+</select>
+<label for="registration-outfit" class="search-label">Outfit look</label>
+<textarea id="registration-outfit" name="outfit" rows="3" maxlength="240" placeholder="Describe your ’90s outfit or inspiration" required></textarea>
+<label for="registration-photo" class="search-label">Outfit photo</label>
+<input id="registration-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-describedby="registration-photo-help" required>
+<p class="photo-help" id="registration-photo-help">JPG, PNG, WebP, or iPhone HEIC/HEIF. HEIC photos are converted to JPG. Uploads can be up to 20 MB. Your photo will appear on the ballot.</p>
+<button>Join the awards</button>
+<p id="registration-status" role="status"></p>
+</form>
+<p id="registration-message" role="status" hidden></p>
+<form id="attendance-entry" class="code-entry" hidden>
+<label for="attendance-name" class="search-label">Full name</label>
+<input id="attendance-name" name="name" type="text" placeholder="Last name, First name Middle initial" autocomplete="name" maxlength="100" required>
+<label for="attendance-assigned-code" class="search-label">Assigned voting code</label>
+<input id="attendance-assigned-code" name="code" type="text" pattern="[A-Za-z0-9]{5}" minlength="5" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from your organizer" required>
+<button>Check in</button>
+<p id="attendance-status" role="status"></p>
+</form>
+<div id="attendance-confirmation" class="code-entry" role="status" hidden>
+  <strong>Checked in · Your voting code</strong>
+  <span id="attendance-code"></span>
+  <p>Keep this code private. You can use it once in each award category.</p>
+  <a href="./">Go to voting</a>
+</div>
+<form id="code-entry" class="code-entry" hidden>
+<label for="voting-code" class="search-label">Voting code</label>
+<input id="voting-code" type="text" placeholder="Enter your 5-character code" required maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button>Unlock ballots</button>
+<p id="code-status" role="status"></p>
+</form>
+<div class="grid" id="ballots"><p role="status">Loading ballots…</p></div>
+</main></div><footer><div class="wrap">90s Fashion Icon Award</div></footer>
+<template id="ballot">
+<section class="card"><div class="cap"><h3></h3></div>
+<form><label class="search-label">Find a nominee</label><input type="search" placeholder="Search by name" autocomplete="off"><fieldset><legend class="sr">Choose one nominee</legend><div class="choices"></div></fieldset>
+<p class="selection" aria-live="polite"></p><button disabled>Submit vote</button><p class="status" role="status"></p></form></section>
+</template>
+<script>
+const eventServer = 'https://rewind-90s-best-dressed.wiryanchovy3.chatgpt.site';
+const eventUrl = path => new URL(path, eventServer);
+
+const ballots = document.querySelector('#ballots');
+const heading = document.querySelector('#event-heading');
+const description = document.querySelector('#event-description');
+const registrationForm = document.querySelector('#registration-entry');
+const registrationStatus = document.querySelector('#registration-status');
+const registrationMessage = document.querySelector('#registration-message');
+const attendanceForm = document.querySelector('#attendance-entry');
+const attendanceStatus = document.querySelector('#attendance-status');
+const attendanceConfirmation = document.querySelector('#attendance-confirmation');
+const viewParam = new URLSearchParams(location.search).get('view');
+const view = viewParam === 'registration' || viewParam === 'attendees' ? viewParam : 'voting';
+const activeLink = view === 'voting' ? './' : './?view=' + view;
+document.querySelector('.event-nav a[href="' + activeLink + '"]').setAttribute('aria-current', 'page');
+const codeForm = document.querySelector('#code-entry');
+const codeInput = document.querySelector('#voting-code');
+const codeStatus = document.querySelector('#code-status');
+
+function showClosed() {
+  codeForm.hidden = true;
+  const message = document.createElement('p');
+  message.setAttribute('role', 'status');
+  message.textContent = 'Voting is closed.';
+  ballots.replaceChildren(message);
+}
+const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+function renderBallot(category, nominees, recorded, code) {
+  const card = document.querySelector('#ballot').content.firstElementChild.cloneNode(true);
+  const title = category === 'male' ? 'Mr. Old School' : 'Ms. Spice Queen';
+  card.classList.add(category);
+  card.querySelector('h3').textContent = title;
+  const form = card.querySelector('form');
+  const search = form.querySelector('input');
+  const choices = form.querySelector('.choices');
+  const selection = form.querySelector('.selection');
+  const button = form.querySelector('button');
+  const status = form.querySelector('.status');
+  search.id = category + '-search';
+  form.querySelector('label').htmlFor = search.id;
+  let selected = '';
+  function done(name) {
+    form.replaceChildren();
+    const message = document.createElement('p');
+    message.setAttribute('role', 'status');
+    message.textContent = 'Vote recorded for ' + name + '.';
+    form.append(message);
+  }
+  function filter() {
+    const words = normalize(search.value).trim().split(/\s+/);
+    const matches = nominees.filter(nominee => words.every(word => normalize(nominee.name).includes(word)));
+    choices.replaceChildren();
+    for (const {id, name, outfit, photo} of matches) {
+      const label = document.createElement('label');
+      label.className = 'option';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = category;
+      radio.value = String(id);
+      radio.checked = radio.value === selected;
+      label.append(radio);
+      if (photo) {
+        const image = document.createElement('img');
+        image.className = 'nominee-photo';
+        image.src = eventUrl(photo);
+        image.alt = '';
+        image.loading = 'lazy';
+        label.append(image);
+      }
+      const copy = document.createElement('span');
+      copy.className = 'nominee-copy';
+      const nomineeName = document.createElement('strong');
+      nomineeName.textContent = name;
+      copy.append(nomineeName);
+      if (outfit) {
+        const description = document.createElement('span');
+        description.className = 'nominee-outfit';
+        description.textContent = outfit;
+        copy.append(description);
+      }
+      label.append(copy);
+      choices.append(label);
+    }
+    if (!matches.length) choices.textContent = 'No matching nominees.';
+  }
+  form.addEventListener('change', event => {
+    if (event.target.type !== 'radio') return;
+    selected = event.target.value;
+    selection.textContent = 'Selected: ' + nominees.find(nominee => String(nominee.id) === selected).name;
+    button.disabled = false;
+    status.textContent = '';
+  });
+  search.addEventListener('input', filter);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!selected || button.disabled) return;
+    const nomineeId = Number(selected);
+    button.disabled = true;
+    form.querySelector('fieldset').disabled = true;
+    search.disabled = true;
+    status.classList.remove('error');
+    status.textContent = 'Saving vote…';
+    try {
+      const response = await fetch(eventUrl('/api/vote'), {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({category, nomineeId, code})
+      });
+      if (response.status === 423) {
+        showClosed();
+        return;
+      }
+      if (response.status === 403) {
+        status.classList.add('error');
+        status.textContent = 'This code no longer works. Refresh and enter a new voting code.';
+        return;
+      }
+      const result = await response.json();
+      if (response.status === 422 || response.status === 429) {
+        status.classList.add('error');
+        status.textContent = result.error;
+        button.disabled = false;
+        form.querySelector('fieldset').disabled = false;
+        search.disabled = false;
+        return;
+      }
+      if (!response.ok && response.status !== 409) throw new Error(result.error);
+      done(result.nominee);
+    } catch {
+      status.classList.add('error');
+      status.textContent = 'Could not confirm your vote. Please try again.';
+      button.disabled = false;
+      form.querySelector('fieldset').disabled = false;
+      search.disabled = false;
+    }
+  });
+  if (recorded) done(recorded);
+  else if (nominees.length) filter();
+  else form.textContent = 'No nominees registered for this category.';
+  ballots.append(card);
+}
+codeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const code = codeInput.value.trim();
+  const button = codeForm.querySelector('button');
+  button.disabled = true;
+  codeInput.disabled = true;
+  codeStatus.textContent = 'Checking your code…';
+  try {
+    const response = await fetch(eventUrl('/api/ballot'), {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})
+    });
+    const result = await response.json();
+    if (response.status === 423) {
+      showClosed();
+      return;
+    }
+    if (!response.ok) {
+      codeStatus.textContent = result.error;
+      return;
+    }
+    for (const category of ['male','female']) {
+      renderBallot(category, result.nominees[category], result.votes[category], code);
+    }
+    codeForm.hidden = true;
+    codeInput.value = '';
+    ballots.querySelector('h3').setAttribute('tabindex', '-1');
+    ballots.querySelector('h3').focus();
+  } catch {
+    codeStatus.textContent = 'Could not check your code. Please try again.';
+  } finally {
+    button.disabled = false;
+    codeInput.disabled = false;
+  }
+});
+
+function isHeicPhoto(file) {
+  return /\.hei[cf]$/i.test(file.name) || /^image\/hei[cf](?:-sequence)?$/i.test(file.type);
+}
+
+async function convertHeicPhoto(file) {
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    const {heicTo} = await import(eventUrl('/assets/heic-to-1.6.7.js'));
+    bitmap = await heicTo({blob:file, type:'bitmap'});
+  }
+  const canvas = document.createElement('canvas');
+  try {
+    const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const jpeg = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .9));
+    if (!jpeg) throw new Error('Could not convert photo');
+    return new File([jpeg], 'outfit.jpg', {type:'image/jpeg'});
+  } finally {
+    bitmap.close();
+    canvas.width = canvas.height = 1;
+  }
+}
+
+registrationForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = registrationForm.querySelector('button');
+  const entry = new FormData(registrationForm);
+  const photo = entry.get('photo');
+  button.disabled = true;
+  try {
+    if (isHeicPhoto(photo)) {
+      registrationStatus.textContent = 'Preparing your iPhone photo…';
+      try {
+        entry.set('photo', await convertHeicPhoto(photo));
+      } catch {
+        registrationStatus.textContent = 'Could not open this iPhone photo. Try another photo or upload a JPG copy.';
+        return;
+      }
+    }
+    if (entry.get('photo').size > 20 * 1024 * 1024) {
+      registrationStatus.textContent = 'Choose a photo no larger than 20 MB.';
+      return;
+    }
+    registrationStatus.textContent = 'Saving your registration…';
+    const response = await fetch(eventUrl('/api/register'), {
+      method:'POST', body:entry
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      registrationStatus.textContent = result.error;
+      if (result.field === 'name') registrationForm.elements.name.focus();
+      return;
+    }
+    registrationForm.reset();
+    registrationForm.hidden = true;
+    registrationMessage.hidden = false;
+    registrationMessage.textContent = 'You’re registered, ' + result.name + '! You joined ' + result.category + '.';
+  } catch {
+    registrationStatus.textContent = 'Could not confirm your registration. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+attendanceForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = attendanceForm.querySelector('button');
+  const entry = Object.fromEntries(new FormData(attendanceForm));
+  button.disabled = true;
+  attendanceStatus.textContent = 'Checking you in…';
+  try {
+    const response = await fetch(eventUrl('/api/attend'), {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(entry)
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      if (response.status === 423) {
+        attendanceForm.hidden = true;
+        description.textContent = result.error;
+      } else {
+        attendanceStatus.textContent = result.error;
+      }
+      return;
+    }
+    attendanceForm.reset();
+    attendanceForm.hidden = true;
+    document.querySelector('#attendance-code').textContent = result.code;
+    attendanceConfirmation.hidden = false;
+  } catch {
+    attendanceStatus.textContent = 'Could not confirm your attendance. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function start() {
+  try {
+    const response = await fetch(eventUrl('/api/ballot'));
+    if (!response.ok) throw new Error();
+    const {open, registrationOpen, attendanceOpen} = await response.json();
+    if (view === 'attendees') {
+      heading.textContent = 'Attendees';
+      description.textContent = attendanceOpen
+        ? 'Enter your full name and the voting code your organizer gave you.'
+        : 'Attendee check-in is closed.';
+      ballots.replaceChildren();
+      attendanceForm.hidden = !attendanceOpen;
+      return;
+    }
+    if (view === 'registration') {
+      heading.textContent = 'Award Registration';
+      ballots.replaceChildren();
+      if (registrationOpen) {
+        description.textContent = 'Enter your full name as listed. The ballot shows your nickname or given name.';
+        registrationForm.hidden = false;
+      } else {
+        description.textContent = 'Award registration is closed.';
+      }
+      return;
+    }
+    heading.textContent = 'Cast your votes';
+    if (!open) {
+      showClosed();
+      return;
+    }
+    description.textContent = 'After checking in under Attendees, enter your assigned voting code.';
+    ballots.replaceChildren();
+    codeForm.hidden = false;
+  } catch {
+    ballots.firstElementChild.textContent = 'The event could not load. Please refresh to try again.';
+  }
+}
+start();
+</script></body></html>
